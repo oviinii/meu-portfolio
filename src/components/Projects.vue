@@ -51,12 +51,43 @@ export default {
         {
           title: 'IfaSuite',
           description:
-            'Sistema completo para Babalawos e sacerdotes de Ifá, desenvolvido com Python e tecnologias web para gestão de rituais e consultas.',
+            'Sistema completo para Babalawos e sacerdotes de Ifá, desenvolvido com Python para gestão de rituais, consultas e organização de atividades religiosas.',
           tags: ['Python', 'Full Stack', 'Web'],
           icon: '🔮',
           github: 'https://github.com/oviinii/ifasuite',
         },
-        // Adicione mais projetos aqui
+        {
+          title: 'IfaCodex',
+          description:
+            'Repositório com códigos e ferramentas auxiliares para o ecossistema Ifá, desenvolvido com Vue.js para criar interfaces interativas.',
+          tags: ['Vue.js', 'JavaScript', 'Front-end'],
+          icon: '📜',
+          github: 'https://github.com/oviinii/ifacodex',
+        },
+        {
+          title: 'MVP Site Pedras',
+          description:
+            'Produto Mínimo Viável (MVP) para um site focado em pedras, provavelmente um e-commerce ou catálogo, construído com JavaScript.',
+          tags: ['JavaScript', 'MVP', 'E-commerce'],
+          icon: '💎',
+          github: 'https://github.com/oviinii/MVP-site-pedras',
+        },
+        {
+          title: 'Meu Portfólio',
+          description:
+            'Este próprio portfólio imersivo, desenvolvido com Vue.js 3, Vite e animações avançadas para uma experiência de usuário impactante.',
+          tags: ['Vue.js', 'Vite', 'CSS3'],
+          icon: '🚀',
+          github: 'https://github.com/oviinii/meu-portfolio',
+        },
+        {
+          title: 'Perfil GitHub (oviinii)',
+          description:
+            'Meu repositório de perfil no GitHub, que funciona como um cartão de visita interativo para a comunidade de desenvolvimento.',
+          tags: ['Markdown', 'GitHub'],
+          icon: '🐙',
+          github: 'https://github.com/oviinii/oviinii',
+        },
       ],
     }
   },
@@ -85,6 +116,7 @@ export default {
 </script>
 
 <style scoped>
+/* ... (os estilos permanecem os mesmos da versão anterior) ... */
 .projects {
   background: var(--dark);
   position: relative;
