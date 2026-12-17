@@ -1,219 +1,104 @@
 <template>
-  <section id="contact" class="contact">
+  <section id="contact" class="chapter contact">
     <div class="container">
-      <h2>Entre em <span>Contato</span></h2>
+      <span class="chapter-num">04</span>
 
-      <div class="contact-container">
-        <div class="contact-info">
-          <h3>Vamos trabalhar juntos?</h3>
-          <p>
-            Estou sempre aberto a novas oportunidades, colaborações ou apenas um
-            bate-papo sobre tecnologia. Sinta-se à vontade para entrar em
-            contato!
-          </p>
+      <h2 class="chapter-title contact-title">
+        Tem um projeto, uma vaga ou <em>só uma pergunta</em>?
+      </h2>
 
-          <div class="contact-details">
-            <div class="contact-item">
-              <span class="contact-icon">📧</span>
-              <div>
-                <strong>Email</strong>
-                <p>vinicius@exemplo.com</p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">📍</span>
-              <div>
-                <strong>Localização</strong>
-                <p>Brasil</p>
-              </div>
-            </div>
-          </div>
+      <p class="contact-sub">Me chama. Eu respondo rápido.</p>
 
-          <div class="social-links">
-            <a
-              href="https://www.linkedin.com/in/vinicius-oliveira-b41613164"
-              target="_blank"
-              class="social-link"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/viniciusoliveira-dev"
-              target="_blank"
-              class="social-link"
-            >
-              GitHub
-            </a>
-          </div>
-        </div>
+      <a href="mailto:vinicius9141@gmail.com" class="email-link">vinicius9141@gmail.com</a>
 
-        <form class="contact-form" @submit.prevent="submitForm">
-          <div class="form-group">
-            <label for="name">Nome</label>
-            <input type="text" id="name" v-model="form.name" required />
-          </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/vinicius-oliveira-b41613164/" target="_blank" rel="noopener" class="btn btn-outline">
+          LinkedIn
+        </a>
+        <a href="https://github.com/oviinii" target="_blank" rel="noopener" class="btn btn-outline">
+          GitHub
+        </a>
+        <a href="https://valores-tarot.vercel.app" target="_blank" rel="noopener" class="btn btn-outline">
+          Um projeto ao vivo
+        </a>
+      </div>
 
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" v-model="form.email" required />
-          </div>
-
-          <div class="form-group">
-            <label for="message">Mensagem</label>
-            <textarea
-              id="message"
-              v-model="form.message"
-              rows="5"
-              required
-            ></textarea>
-          </div>
-
-          <button
-            type="submit"
-            class="btn btn-primary"
-            :disabled="isSubmitting"
-          >
-            {{ isSubmitting ? 'Enviando...' : 'Enviar mensagem' }}
-          </button>
-        </form>
+      <div class="contact-foot">
+        <span class="dot"></span> São Paulo, Brasil · disponível pra novos projetos
       </div>
     </div>
   </section>
 </template>
 
 <script>
-export default {
-  name: 'Contact',
-  data() {
-    return {
-      form: {
-        name: '',
-        email: '',
-        message: '',
-      },
-      isSubmitting: false,
-    }
-  },
-  methods: {
-    submitForm() {
-      this.isSubmitting = true
-      // Simular envio
-      setTimeout(() => {
-        alert('Mensagem enviada com sucesso!')
-        this.form = { name: '', email: '', message: '' }
-        this.isSubmitting = false
-      }, 1500)
-    },
-  },
-}
+export default { name: 'Contact' }
 </script>
 
 <style scoped>
 .contact {
-  background: var(--white);
+  min-height: 90vh;
 }
 
-.contact-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+.contact-title {
+  max-width: 18ch;
 }
 
-.contact-info h3 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  color: var(--dark);
+.contact-sub {
+  color: var(--text-dim);
+  margin-bottom: 2.5rem;
 }
 
-.contact-info p {
-  color: var(--secondary);
-  margin-bottom: 2rem;
-  line-height: 1.8;
-}
-
-.contact-details {
-  margin-bottom: 2rem;
-}
-
-.contact-item {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.contact-icon {
-  font-size: 2rem;
-}
-
-.contact-item strong {
-  display: block;
-  color: var(--dark);
-}
-
-.contact-item p {
-  margin: 0;
-  color: var(--secondary);
-}
-
-.social-links {
-  display: flex;
-  gap: 1rem;
-}
-
-.social-link {
+.email-link {
   display: inline-block;
-  padding: 0.5rem 1.5rem;
-  background: var(--light);
-  color: var(--dark);
-  text-decoration: none;
-  border-radius: 0.5rem;
-  font-weight: 500;
-  transition: all 0.3s ease;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.4rem, 4.5vw, 3rem);
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 3rem;
+  position: relative;
 }
 
-.social-link:hover {
-  background: var(--primary);
-  color: var(--white);
+.email-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient-1);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
 }
 
-.contact-form {
+.email-link:hover::after {
+  transform: scaleX(1);
+}
+
+.contact-links {
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
 }
 
-.form-group {
-  display: flex;
-  flex-direction: column;
+.contact-foot {
+  display: inline-flex;
+  align-items: center;
   gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-faint);
 }
 
-.form-group label {
-  font-weight: 500;
-  color: var(--dark);
-}
-
-.form-group input,
-.form-group textarea {
-  padding: 0.75rem;
-  border: 2px solid #e2e8f0;
-  border-radius: 0.5rem;
-  font-family: inherit;
-  font-size: 1rem;
-  transition: border-color 0.3s ease;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-}
-
-@media (max-width: 968px) {
-  .contact-container {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
 }
 </style>

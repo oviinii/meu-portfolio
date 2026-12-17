@@ -11,16 +11,19 @@ Portfólio profissional imersivo desenvolvido com Vue.js 3, apresentando minha e
 
 - **Vue.js 3** - Framework progressivo para construção de interfaces
 - **Vite** - Build tool rápida para desenvolvimento moderno
-- **Three.js** - Cena 3D de fundo: campo de estrelas, icosaedro wireframe, anéis e satélites com parallax de mouse e reação ao scroll
+- **Three.js** - Cena 3D em jornada dirigida pelo scroll: a câmera viaja por um corredor de estrelas passando por núcleo wireframe, anéis, enxame de poliedros e um portal final; o campo de estrelas ganha efeito warp com a velocidade do scroll
+- **Lenis** - Scroll suave (desligado automaticamente com `prefers-reduced-motion`)
 - **CSS3** - Animações avançadas, efeitos 3D e transições
 - **JavaScript Puro** - Interações e composição da cena
 
 ## ✨ Funcionalidades
 
 - ✅ Design responsivo para todos os dispositivos
+- 🌌 Jornada 3D imersiva: a cena acompanha o seu scroll pela página
+- 🎯 Capítulos com trilha de progresso lateral (Início, Sobre, Stack, Projetos, Contato)
 - 🎨 Animações imersivas (cena 3D, glow, orbes)
 - 🪐 Cena Three.js em tempo real, respeitando `prefers-reduced-motion`
-- ⌨️ Efeito de digitação no título principal
+- ⌨️ Tipografia editorial: Fraunces (display) + Inter (texto)
 - 📜 Scroll reveal com animações suaves
 - 🃏 Cards com perspectiva 3D e hover effects
 - 🌙 Tema escuro premium com gradientes neon

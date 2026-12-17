@@ -1,15 +1,22 @@
 <template>
-  <section id="skills" class="skills">
+  <section id="skills" class="chapter skills">
     <div class="container">
-      <h2>Minhas <span>Habilidades</span></h2>
+      <span class="chapter-num">02</span>
+      <h2 class="chapter-title">A <em>stack</em></h2>
 
-      <div class="skills-grid">
-        <div v-for="skill in skills" :key="skill.name" class="skill-card">
-          <div class="skill-icon">{{ skill.icon }}</div>
-          <h3>{{ skill.name }}</h3>
-          <p>{{ skill.description }}</p>
+      <div class="stack">
+        <div v-for="group in groups" :key="group.label" class="stack-row">
+          <span class="stack-label">{{ group.label }}</span>
+          <div class="stack-chips">
+            <span v-for="item in group.items" :key="item" class="chip">{{ item }}</span>
+          </div>
         </div>
       </div>
+
+      <p class="stack-note">
+        Front é o que eu faço todo dia, mas não paro aí: já entreguei backend em
+        Node e Python, banco relacional e automações.
+      </p>
     </div>
   </section>
 </template>
@@ -19,39 +26,12 @@ export default {
   name: 'Skills',
   data() {
     return {
-      skills: [
-        {
-          name: 'Angular',
-          icon: '🅰️',
-          description:
-            'Desenvolvimento de aplicações SPA com Angular, RxJS e TypeScript',
-        },
-        {
-          name: 'React',
-          icon: '⚛️',
-          description:
-            'Criação de interfaces modernas com React, Hooks e Context API',
-        },
-        {
-          name: 'TypeScript',
-          icon: '📘',
-          description: 'Tipagem estática para código mais seguro e escalável',
-        },
-        {
-          name: 'JavaScript',
-          icon: '🟨',
-          description: 'Domínio em ES6+, programação funcional e assíncrona',
-        },
-        {
-          name: 'Vue.js',
-          icon: '🟩',
-          description: 'Desenvolvimento com Vue 3, Composition API e Pinia',
-        },
-        {
-          name: 'UI/UX',
-          icon: '🎨',
-          description: 'Design centrado no usuário e experiência intuitiva',
-        },
+      groups: [
+        { label: 'Linguagens', items: ['TypeScript', 'JavaScript', 'HTML', 'CSS', 'Python'] },
+        { label: 'Frameworks', items: ['React', 'Angular', 'Vue', 'Next.js', 'Node.js'] },
+        { label: 'Estilo', items: ['Tailwind', 'Sass', 'CSS Modules'] },
+        { label: 'Ferramentas', items: ['Vite', 'Git', 'Figma', 'Docker', 'Prisma'] },
+        { label: 'Explorando', items: ['Three.js', 'WebGL'] },
       ],
     }
   },
@@ -59,56 +39,44 @@ export default {
 </script>
 
 <style scoped>
-.skills {
-  background: var(--light);
+.stack {
+  border-top: 1px solid var(--line);
 }
 
-.skills-grid {
+.stack-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 160px 1fr;
   gap: 2rem;
+  align-items: center;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.skill-card {
-  background: var(--white);
-  padding: 2rem;
-  border-radius: 1rem;
-  text-align: center;
-  box-shadow: var(--shadow);
-  transition: all 0.3s ease;
+.stack-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
 }
 
-.skill-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
+.stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
-.skill-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.skill-card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 0.5rem;
-  color: var(--dark);
-}
-
-.skill-card p {
-  color: var(--secondary);
+.stack-note {
+  margin-top: 2rem;
+  max-width: 60ch;
+  color: var(--text-dim);
   font-size: 0.95rem;
-  line-height: 1.6;
 }
 
-@media (max-width: 968px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .skills-grid {
+@media (max-width: 640px) {
+  .stack-row {
     grid-template-columns: 1fr;
+    gap: 0.8rem;
   }
 }
 </style>

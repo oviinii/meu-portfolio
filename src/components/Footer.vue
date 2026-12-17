@@ -1,12 +1,8 @@
 <template>
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <p>
-          &copy; {{ year }} Vinicius Oliveira. Todos os direitos reservados.
-        </p>
-        <p>Feito com ❤️ e Vue.js</p>
-      </div>
+    <div class="container footer-inner">
+      <span>© {{ year }} Vinicius Oliveira</span>
+      <span class="made">Feito com Vue, Three.js e café</span>
     </div>
   </footer>
 </template>
@@ -15,31 +11,33 @@
 export default {
   name: 'Footer',
   data() {
-    return {
-      year: new Date().getFullYear(),
-    }
+    return { year: new Date().getFullYear() }
   },
 }
 </script>
 
 <style scoped>
 .footer {
-  background: var(--dark);
-  color: var(--white);
-  padding: 2rem 0;
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--line);
+  padding: 1.6rem 0;
+  background: rgba(5, 6, 10, 0.4);
+  backdrop-filter: blur(8px);
 }
 
-.footer-content {
+.footer-inner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-faint);
 }
 
-@media (max-width: 768px) {
-  .footer-content {
-    flex-direction: column;
-    gap: 1rem;
-    text-align: center;
-  }
+.made {
+  opacity: 0.8;
 }
 </style>

@@ -1,96 +1,54 @@
 <template>
-  <section id="about" class="about">
+  <section id="about" class="chapter about">
     <div class="container">
-      <h2>Sobre <span>Mim</span></h2>
+      <span class="chapter-num">01</span>
+      <h2 class="chapter-title">Sobre <em>mim</em></h2>
 
       <div class="about-grid">
-        <div class="about-text">
-          <h3>Desenvolvedor Front-end apaixonado por tecnologia</h3>
-          <p>
-            Com mais de 7 anos de experiência em desenvolvimento web,
-            especializei-me em criar interfaces modernas, responsivas e
-            performáticas. Trabalho com as mais recentes tecnologias do
-            ecossistema JavaScript para entregar soluções que superam
-            expectativas.
+        <div class="about-copy">
+          <p class="lead">Sete anos colocando interface em produção.</p>
+          <p class="prose">
+            Comecei em TI em 2018 e passei por agência, e-commerce, produto e
+            liderança. Fui Tech Lead na Growth Hack Group, fiz apps de Smart TV
+            pra marcas como Uol Play e Watch Brasil na SoftWillians e hoje eu sou
+            o front-end da KBZA Marketing de Resultado.
           </p>
-          <p>
-            Minha abordagem combina design centrado no usuário com código limpo
-            e bem estruturado, garantindo não apenas uma experiência visual
-            incrível, mas também performance e acessibilidade.
+          <p class="prose">
+            No dia a dia eu uso React, Angular, Vue e TypeScript. Quando o
+            projeto pede, também mexo em Node, Python e banco. Gosto de
+            performance, de acessibilidade e de código que a próxima pessoa
+            consegue ler.
           </p>
 
-          <div class="about-info">
-            <div class="info-item">
-              <span class="label">Nome:</span>
-              <span class="value">Vinicius Arruda Oliveira</span>
+          <dl class="facts">
+            <div class="fact">
+              <dt>Nome</dt>
+              <dd>Vinicius Oliveira</dd>
             </div>
-            <div class="info-item">
-              <span class="label">Localização:</span>
-              <span class="value">Brasil</span>
+            <div class="fact">
+              <dt>Base</dt>
+              <dd>São Paulo, Brasil (remoto)</dd>
             </div>
-            <div class="info-item">
-              <span class="label">Experiência:</span>
-              <span class="value">7+ anos</span>
+            <div class="fact">
+              <dt>Hoje</dt>
+              <dd>Front-end na KBZA Marketing de Resultado</dd>
             </div>
-            <div class="info-item">
-              <span class="label">GitHub:</span>
-              <span class="value">@oviinii</span>
+            <div class="fact">
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/oviinii" target="_blank" rel="noopener">@oviinii</a></dd>
             </div>
-          </div>
+          </dl>
         </div>
 
-        <div class="about-skills">
-          <!-- Habilidades -->
-          <div class="skill-item">
-            <div class="skill-header">
-              <span>JavaScript</span>
-              <span>95%</span>
-            </div>
-            <div class="skill-bar">
-              <div class="skill-progress" style="width: 95%"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-header">
-              <span>TypeScript</span>
-              <span>88%</span>
-            </div>
-            <div class="skill-bar">
-              <div class="skill-progress" style="width: 88%"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-header">
-              <span>Angular</span>
-              <span>90%</span>
-            </div>
-            <div class="skill-bar">
-              <div class="skill-progress" style="width: 90%"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-header">
-              <span>React</span>
-              <span>85%</span>
-            </div>
-            <div class="skill-bar">
-              <div class="skill-progress" style="width: 85%"></div>
-            </div>
-          </div>
-
-          <div class="skill-item">
-            <div class="skill-header">
-              <span>Vue.js</span>
-              <span>80%</span>
-            </div>
-            <div class="skill-bar">
-              <div class="skill-progress" style="width: 80%"></div>
-            </div>
-          </div>
-        </div>
+        <aside class="about-side">
+          <h3 class="side-title">Certificações</h3>
+          <ul class="cert-list">
+            <li v-for="cert in certificates" :key="cert.name">
+              <span class="cert-name">{{ cert.name }}</span>
+              <span class="cert-meta">{{ cert.issuer }}<template v-if="cert.year"> · {{ cert.year }}</template></span>
+            </li>
+          </ul>
+        </aside>
       </div>
     </div>
   </section>
@@ -99,100 +57,116 @@
 <script>
 export default {
   name: 'About',
+  data() {
+    return {
+      certificates: [
+        { name: 'Design Gráfico UI/UX', issuer: 'Udemy', year: '2022' },
+        { name: 'Curso de Angular', issuer: 'Rodrigo Branas', year: '2021' },
+        { name: 'Introdução a Hacking e Pentest', issuer: 'Solyd Offensive Security', year: '' },
+        { name: 'Google AdWords', issuer: 'Udemy', year: '' },
+        { name: 'Facebook ADS', issuer: 'Udemy', year: '' },
+      ],
+    }
+  },
 }
 </script>
 
 <style scoped>
-.about {
-  background: var(--white);
-}
-
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr;
   gap: 4rem;
+  align-items: start;
 }
 
-.about-text h3 {
-  font-size: 1.8rem;
-  margin-bottom: 1.5rem;
-  color: var(--dark);
-}
-
-.about-text p {
-  color: var(--secondary);
-  margin-bottom: 1.5rem;
-  line-height: 1.8;
-}
-
-.about-info {
-  margin-top: 2rem;
+.facts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem 2rem;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.8rem;
+}
+
+.fact dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.25rem;
+}
+
+.fact dd {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.fact a {
+  color: var(--secondary);
+}
+
+.fact a:hover {
+  text-decoration: underline;
+}
+
+.about-side {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  padding: 1.8rem;
+}
+
+.side-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.2rem;
+}
+
+.cert-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
 }
 
-.info-item {
+.cert-list li {
   display: flex;
   flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.info-item .label {
-  font-weight: 600;
-  color: var(--dark);
-  font-size: 0.9rem;
+.cert-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
-.info-item .value {
-  color: var(--secondary);
-  font-size: 1rem;
+.cert-name {
+  font-size: 0.95rem;
+  color: var(--text);
 }
 
-.about-skills {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.skill-item {
-  width: 100%;
-}
-
-.skill-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-}
-
-.skill-bar {
-  width: 100%;
-  height: 10px;
-  background: #e2e8f0;
-  border-radius: 1rem;
-  overflow: hidden;
-}
-
-.skill-progress {
-  height: 100%;
-  background: linear-gradient(90deg, var(--primary), #6366f1);
-  border-radius: 1rem;
-  transition: width 1s ease;
+.cert-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-faint);
 }
 
 @media (max-width: 968px) {
   .about-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .about-info {
-    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
   }
 }
 
-@media (max-width: 768px) {
-  .about-info {
+@media (max-width: 560px) {
+  .facts {
     grid-template-columns: 1fr;
   }
 }
