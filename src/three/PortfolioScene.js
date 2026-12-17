@@ -156,13 +156,15 @@ export function createPortfolioScene(canvas) {
   onScroll()
 
   // ---------- resize ----------
+  let baseZ = 8 // distância base da câmera (maior em telas estreitas)
   const resize = () => {
     const w = window.innerWidth
     const h = window.innerHeight
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     // afasta a câmera em telas estreitas para o núcleo não estourar
-    camera.position.z = w < 768 ? 11 : 8
+    baseZ = w < 768 ? 11 : 8
+    camera.position.z = baseZ
     camera.updateProjectionMatrix()
   }
   resize()
@@ -198,7 +200,7 @@ export function createPortfolioScene(canvas) {
     stars.rotation.x = scrollProgress * 0.15
 
     // parallax suave
-    camTarget.set(pointer.x * 0.9, -pointer.y * 0.5, 8 + scrollProgress * 2.5)
+    camTarget.set(pointer.x * 0.9, -pointer.y * 0.5, baseZ + scrollProgress * 2.5)
     camera.position.lerp(camTarget, 0.04)
     camera.lookAt(0, 0, 0)
 
