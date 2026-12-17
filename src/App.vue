@@ -1,7 +1,7 @@
 <template>
   <div id="app">
-    <!-- Background Particles -->
-    <div class="background-particles" id="particles"></div>
+    <!-- Cena 3D de fundo (Three.js) -->
+    <SceneBackground />
     <div class="digital-grid"></div>
 
     <Header />
@@ -21,6 +21,7 @@
 
 <script>
 import Header from './components/Header.vue'
+import SceneBackground from './components/SceneBackground.vue'
 import Hero from './components/Hero.vue'
 import About from './components/About.vue'
 import Skills from './components/Skills.vue'
@@ -33,6 +34,7 @@ export default {
   name: 'App',
   components: {
     Header,
+    SceneBackground,
     Hero,
     About,
     Skills,
@@ -42,27 +44,9 @@ export default {
     Footer,
   },
   mounted() {
-    this.initParticles()
     this.observeSections()
   },
   methods: {
-    initParticles() {
-      const container = document.getElementById('particles')
-      if (!container) return
-
-      for (let i = 0; i < 50; i++) {
-        const particle = document.createElement('div')
-        particle.className = 'particle'
-        particle.style.left = Math.random() * 100 + '%'
-        particle.style.top = Math.random() * 100 + '%'
-        const size = Math.random() * 3 + 2
-        particle.style.width = size + 'px'
-        particle.style.height = size + 'px'
-        particle.style.animationDuration = Math.random() * 10 + 10 + 's'
-        particle.style.animationDelay = Math.random() * 10 + 's'
-        container.appendChild(particle)
-      }
-    },
     observeSections() {
       const observer = new IntersectionObserver(
         (entries) => {
@@ -109,50 +93,6 @@ body {
 #app {
   min-height: 100vh;
   position: relative;
-}
-
-/* Partículas */
-.background-particles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.particle {
-  position: fixed;
-  background: #6c63ff;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0.3;
-  animation: floatParticle linear infinite;
-  z-index: 0;
-}
-
-@keyframes floatParticle {
-  0% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
-  25% {
-    transform: translate(100px, -50px) scale(1.5);
-    opacity: 0.6;
-  }
-  50% {
-    transform: translate(-50px, -100px) scale(0.8);
-    opacity: 0.2;
-  }
-  75% {
-    transform: translate(-100px, 50px) scale(1.2);
-    opacity: 0.5;
-  }
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.3;
-  }
 }
 
 /* Grade digital */
